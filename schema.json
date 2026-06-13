@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/cronuru/cron-patterns/blob/main/schema.json",
+  "title": "Cronuru cron pattern dataset",
+  "type": "object",
+  "required": ["patterns"],
+  "properties": {
+    "name": { "type": "string" },
+    "description": { "type": "string" },
+    "source": { "type": "string", "format": "uri" },
+    "license": { "type": "string" },
+    "count": { "type": "integer" },
+    "patterns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["slug", "name", "expression", "sourceDialect", "dialects"],
+        "properties": {
+          "slug": { "type": "string" },
+          "name": { "type": "string" },
+          "expression": { "type": "string", "description": "Cron expression in the source dialect." },
+          "sourceDialect": { "enum": ["unix", "quartz", "kubernetes", "eventbridge", "spring", "github-actions"] },
+          "summary": { "type": "string", "description": "Plain-English description of when it runs." },
+          "url": { "type": "string", "format": "uri" },
+          "searchVolume": { "type": ["integer", "null"], "description": "Approximate monthly Google search volume for the pattern." },
+          "featured": { "type": "boolean" },
+          "dialects": {
+            "type": "object",
+            "description": "The same schedule rendered in each dialect's syntax. Day-of-week is numeric per each dialect's convention.",
+            "required": ["unix", "quartz", "kubernetes", "eventbridge", "spring", "github-actions"],
+            "additionalProperties": { "type": "string" }
+          },
+          "useCases": { "type": "array", "items": { "type": "string" } },
+          "gotchas": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}
